@@ -15,7 +15,7 @@
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
       background: #f5f5f0;
       color: #1a1a1a;
       min-height: 100vh;
@@ -23,10 +23,52 @@
 
     /* ── Header ── */
     .hero {
+      position: relative;
       background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
       color: #fff;
       text-align: center;
-      padding: 48px 24px 40px;
+      padding: 56px 24px 40px;
+    }
+
+    /* ── Language Toggle ── */
+    .lang-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: #1a3a5c;
+    }
+
+    body.lang-ta .tamil {
+      display: none;
     }
 
     .avatar {
@@ -292,17 +334,21 @@
 
   <!-- ══════════ HERO ══════════ -->
   <div class="hero">
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+      <button type="button" class="lang-btn" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+    </div>
     <img class="avatar" src="photos/1.jpeg" alt="Madhan Kumar S"
       onerror="this.style.display='none';document.getElementById('avatar-fb').style.display='flex'" />
     <div class="avatar-placeholder" id="avatar-fb" style="display:none">🧔</div>
-    <h1>Madhan Kumar S</h1>
-    <p class="tagline">Matrimonial Profile · Hindu · Vanniya Kula Kshatriyar</p>
+    <h1 data-i18n="hero.name">Madhan Kumar S</h1>
+    <p class="tagline" data-i18n="hero.tagline">Matrimonial Profile · Hindu · Vanniya Kula Kshatriyar</p>
     <div class="badges">
-      <span class="badge">🎂 Age 30</span>
-      <span class="badge">📍 Chennai</span>
-      <span class="badge">🎓 BCA</span>
-      <span class="badge">💼 ADP Pvt Ltd</span>
-      <span class="badge">💰 ₹16 LPA</span>
+      <span class="badge" data-i18n="badge.age">🎂 Age 30</span>
+      <span class="badge" data-i18n="badge.city">📍 Chennai</span>
+      <span class="badge" data-i18n="badge.edu">🎓 BCA</span>
+      <span class="badge" data-i18n="badge.job">💼 ADP Pvt Ltd</span>
+      <span class="badge" data-i18n="badge.income">💰 ₹16 LPA</span>
     </div>
   </div>
 
@@ -311,154 +357,154 @@
 
     <!-- Contact CTA -->
     <div class="contact-card">
-      <h3>Interested? Let's Connect</h3>
-      <p>Please reach out on WhatsApp to discuss further and share horoscopes.</p>
+      <h3 data-i18n="cta.title">Interested? Let's Connect</h3>
+      <p data-i18n="cta.desc">Please reach out on WhatsApp to discuss further and share horoscopes.</p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="https://wa.me/918939510083" target="_blank" style="background:#25D366;color:#fff;">💬 Chat on
+        <a href="https://wa.me/918939510083" target="_blank" style="background:#25D366;color:#fff;" data-i18n="cta.wa">💬 Chat on
           WhatsApp</a>
-        <a href="https://www.linkedin.com/in/mk-201861185/" target="_blank" style="background:#0077b5;color:#fff;">💼
+        <a href="https://www.linkedin.com/in/mk-201861185/" target="_blank" style="background:#0077b5;color:#fff;" data-i18n="cta.li">💼
           LinkedIn Profile</a>
         <a href="https://www.instagram.com/madhansaba.r/" target="_blank"
-          style="background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);color:#fff;">📸
+          style="background:linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);color:#fff;" data-i18n="cta.ig">📸
           Instagram Profile</a>
       </div>
     </div>
 
     <!-- Personal Details -->
     <div class="card">
-      <div class="card-header"><span class="icon">👤</span> Personal Details <span class="tamil">— சுய விவரம்</span>
+      <div class="card-header"><span class="icon">👤</span> <span data-i18n="sec.personal">Personal Details</span> <span class="tamil">— சுய விவரம்</span>
       </div>
       <table class="info-table">
         <tr>
-          <td>Full Name</td>
-          <td>Madhan Kumar S</td>
+          <td data-i18n="lbl.name">Full Name</td>
+          <td data-i18n="val.name">Madhan Kumar S</td>
         </tr>
         <tr>
-          <td>Date of Birth</td>
-          <td>25 May 1996</td>
+          <td data-i18n="lbl.dob">Date of Birth</td>
+          <td data-i18n="val.dob">25 May 1996</td>
         </tr>
         <tr>
-          <td>Birth Time</td>
-          <td>1:25 PM</td>
+          <td data-i18n="lbl.btime">Birth Time</td>
+          <td data-i18n="val.btime">1:25 PM</td>
         </tr>
         <tr>
-          <td>Birth Place</td>
-          <td>Chennai</td>
+          <td data-i18n="lbl.bplace">Birth Place</td>
+          <td data-i18n="val.bplace">Chennai</td>
         </tr>
         <tr>
-          <td>Height</td>
-          <td>5′ 8″</td>
+          <td data-i18n="lbl.height">Height</td>
+          <td data-i18n="val.height">5′ 8″</td>
         </tr>
         <tr>
-          <td>Religion / Caste</td>
-          <td>Hindu / Vanniya Kula Kshatriyar</td>
+          <td data-i18n="lbl.religion">Religion / Caste</td>
+          <td data-i18n="val.religion">Hindu / Vanniya Kula Kshatriyar</td>
         </tr>
         <tr>
-          <td>Mother Tongue</td>
-          <td>Tamil</td>
+          <td data-i18n="lbl.lang">Mother Tongue</td>
+          <td data-i18n="val.lang">Tamil</td>
         </tr>
         <tr>
-          <td>Native Place</td>
-          <td>Chennai</td>
+          <td data-i18n="lbl.native">Native Place</td>
+          <td data-i18n="val.native">Chennai</td>
         </tr>
         <tr>
-          <td>Address</td>
-          <td>Chennai – 600099</td>
+          <td data-i18n="lbl.address">Address</td>
+          <td data-i18n="val.address">Chennai – 600099</td>
         </tr>
       </table>
     </div>
 
     <!-- Horoscope -->
     <div class="card">
-      <div class="card-header"><span class="icon">⭐</span> Horoscope Details <span class="tamil">— ஜாதக விவரம்</span>
+      <div class="card-header"><span class="icon">⭐</span> <span data-i18n="sec.horoscope">Horoscope Details</span> <span class="tamil">— ஜாதக விவரம்</span>
       </div>
       <div class="horoscope-grid">
         <div class="h-cell">
-          <div class="label">Rasi <span class="tamil">ராசி</span></div>
-          <div class="value">Simmam</div>
-          <div class="sub">Leo ♌</div>
+          <div class="label"><span data-i18n="lbl.rasi">Rasi</span> <span class="tamil">ராசி</span></div>
+          <div class="value" data-i18n="val.rasi">Simmam</div>
+          <div class="sub" data-i18n="sub.rasi">Leo ♌</div>
         </div>
         <div class="h-cell">
-          <div class="label">Natchathiram <span class="tamil">நட்சத்திரம்</span></div>
-          <div class="value">Magam</div>
-          <div class="sub">3rd Padam</div>
+          <div class="label"><span data-i18n="lbl.star">Natchathiram</span> <span class="tamil">நட்சத்திரம்</span></div>
+          <div class="value" data-i18n="val.star">Magam</div>
+          <div class="sub" data-i18n="sub.star">3rd Padam</div>
         </div>
         <div class="h-cell">
-          <div class="label">Lagnam <span class="tamil">லக்னம்</span></div>
-          <div class="value">Simmam</div>
-          <div class="sub">Leo ♌</div>
+          <div class="label"><span data-i18n="lbl.lagnam">Lagnam</span> <span class="tamil">லக்னம்</span></div>
+          <div class="value" data-i18n="val.lagnam">Simmam</div>
+          <div class="sub" data-i18n="sub.lagnam">Leo ♌</div>
         </div>
         <div class="h-cell">
-          <div class="label">Birth Time <span class="tamil">பிறந்த நேரம்</span></div>
-          <div class="value">1:25 PM</div>
-          <div class="sub">Afternoon</div>
+          <div class="label"><span data-i18n="lbl.hbtime">Birth Time</span> <span class="tamil">பிறந்த நேரம்</span></div>
+          <div class="value" data-i18n="val.hbtime">1:25 PM</div>
+          <div class="sub" data-i18n="sub.hbtime">Afternoon</div>
         </div>
       </div>
     </div>
 
     <!-- Education & Career -->
     <div class="card">
-      <div class="card-header"><span class="icon">💼</span> Education &amp; Career <span class="tamil">— கல்வி &amp;
+      <div class="card-header"><span class="icon">💼</span> <span data-i18n="sec.career">Education &amp; Career</span> <span class="tamil">— கல்வி &amp;
           பணி</span></div>
       <table class="info-table">
         <tr>
-          <td>Education</td>
-          <td>BCA (Bachelor of Computer Applications)</td>
+          <td data-i18n="lbl.edu">Education</td>
+          <td data-i18n="val.edu">BCA (Bachelor of Computer Applications)</td>
         </tr>
         <tr>
-          <td>Employer</td>
-          <td>ADP Pvt Ltd</td>
+          <td data-i18n="lbl.employer">Employer</td>
+          <td data-i18n="val.employer">ADP Pvt Ltd</td>
         </tr>
         <tr>
-          <td>Work Location</td>
-          <td>Guindy, Chennai</td>
+          <td data-i18n="lbl.workloc">Work Location</td>
+          <td data-i18n="val.workloc">Guindy, Chennai</td>
         </tr>
         <tr>
-          <td>Annual Income</td>
-          <td>₹16 Lakhs per annum</td>
+          <td data-i18n="lbl.income">Annual Income</td>
+          <td data-i18n="val.income">₹16 Lakhs per annum</td>
         </tr>
       </table>
     </div>
 
     <!-- Family Details -->
     <div class="card">
-      <div class="card-header"><span class="icon">👨‍👩‍👦</span> Family Details <span class="tamil">— குடும்ப
+      <div class="card-header"><span class="icon">👨‍👩‍👦</span> <span data-i18n="sec.family">Family Details</span> <span class="tamil">— குடும்ப
           விவரம்</span></div>
       <table class="info-table">
         <tr>
-          <td>Father</td>
-          <td>Sabapathi R <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• Worked in BSNL</span></td>
+          <td data-i18n="lbl.father">Father</td>
+          <td data-i18n-html="val.father">Sabapathi R <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• Worked in BSNL</span></td>
         </tr>
         <tr>
-          <td>Mother</td>
-          <td>Geetha S</td>
+          <td data-i18n="lbl.mother">Mother</td>
+          <td data-i18n="val.mother">Geetha S</td>
         </tr>
         <tr>
-          <td>Brother</td>
-          <td>Sundar S <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• B.Com</span><div class="detail-separator"></div><span style="color:#666;font-weight:400;font-size:0.85rem;">• Chartered Accountancy: Final</span></td>
+          <td data-i18n="lbl.brother">Brother</td>
+          <td data-i18n-html="val.brother">Sundar S <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• B.Com</span><div class="detail-separator"></div><span style="color:#666;font-weight:400;font-size:0.85rem;">• Chartered Accountancy: Final</span></td>
         </tr>
         <tr>
-          <td>Property Details</td>
-          <td style="line-height: 1.5;">
+          <td data-i18n="lbl.property">Property Details</td>
+          <td style="line-height: 1.5;" data-i18n-html="val.property">
             • 1 Ground: 3 Individual Rental Houses<br>
             • 1 Ground: 5 Individual Rental Houses<br>
             • 1 Commercial Building (Main Road)
           </td>
         </tr>
         <tr>
-          <td>Family Type</td>
-          <td>Nuclear Family</td>
+          <td data-i18n="lbl.ftype">Family Type</td>
+          <td data-i18n="val.ftype">Nuclear Family</td>
         </tr>
         <tr>
-          <td>Family Status</td>
-          <td>Middle Class</td>
+          <td data-i18n="lbl.fstatus">Family Status</td>
+          <td data-i18n="val.fstatus">Middle Class</td>
         </tr>
       </table>
     </div>
 
     <!-- Photos -->
     <div class="card">
-      <div class="card-header"><span class="icon">📷</span> Photos</div>
+      <div class="card-header"><span class="icon">📷</span> <span data-i18n="sec.photos">Photos</span> <span class="tamil">— புகைப்படங்கள்</span></div>
       <div class="gallery" id="gallery"></div>
 
       <!-- Lightbox -->
@@ -499,22 +545,207 @@
 
     <!-- Horoscope -->
     <div class="card">
-      <div class="card-header"><span class="icon">🔯</span> Horoscope Chart <span class="tamil">— ஜாதகம்</span></div>
+      <div class="card-header"><span class="icon">🔯</span> <span data-i18n="sec.chart">Horoscope Chart</span> <span class="tamil">— ஜாதகம்</span></div>
       <div style="padding:16px;text-align:center;">
         <img src="Horoscope/horoscope.jpeg" alt="Horoscope Chart"
           style="max-width:100%;border-radius:8px;cursor:zoom-in;box-shadow:0 2px 12px rgba(0,0,0,0.1);"
           onclick="openLightbox(this.src)" />
-        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Click to enlarge</p>
+        <p style="margin-top:10px;font-size:0.82rem;color:#888;" data-i18n="chart.zoom">Click to enlarge</p>
       </div>
     </div>
 
 
 
-    <footer>
+    <footer data-i18n="footer">
       Profile prepared for matrimonial purposes only · Madhan Kumar S · Chennai
     </footer>
 
   </div>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        title: "Madhan Kumar S – Matrimonial Profile",
+        "hero.name": "Madhan Kumar S",
+        "hero.tagline": "Matrimonial Profile · Hindu · Vanniya Kula Kshatriyar",
+        "badge.age": "🎂 Age 30",
+        "badge.city": "📍 Chennai",
+        "badge.edu": "🎓 BCA",
+        "badge.job": "💼 ADP Pvt Ltd",
+        "badge.income": "💰 ₹16 LPA",
+        "cta.title": "Interested? Let's Connect",
+        "cta.desc": "Please reach out on WhatsApp to discuss further and share horoscopes.",
+        "cta.wa": "💬 Chat on WhatsApp",
+        "cta.li": "💼 LinkedIn Profile",
+        "cta.ig": "📸 Instagram Profile",
+        "sec.personal": "Personal Details",
+        "lbl.name": "Full Name",
+        "val.name": "Madhan Kumar S",
+        "lbl.dob": "Date of Birth",
+        "val.dob": "25 May 1996",
+        "lbl.btime": "Birth Time",
+        "val.btime": "1:25 PM",
+        "lbl.bplace": "Birth Place",
+        "val.bplace": "Chennai",
+        "lbl.height": "Height",
+        "val.height": "5′ 8″",
+        "lbl.religion": "Religion / Caste",
+        "val.religion": "Hindu / Vanniya Kula Kshatriyar",
+        "lbl.lang": "Mother Tongue",
+        "val.lang": "Tamil",
+        "lbl.native": "Native Place",
+        "val.native": "Chennai",
+        "lbl.address": "Address",
+        "val.address": "Chennai – 600099",
+        "sec.horoscope": "Horoscope Details",
+        "lbl.rasi": "Rasi",
+        "val.rasi": "Simmam",
+        "sub.rasi": "Leo ♌",
+        "lbl.star": "Natchathiram",
+        "val.star": "Magam",
+        "sub.star": "3rd Padam",
+        "lbl.lagnam": "Lagnam",
+        "val.lagnam": "Simmam",
+        "sub.lagnam": "Leo ♌",
+        "lbl.hbtime": "Birth Time",
+        "val.hbtime": "1:25 PM",
+        "sub.hbtime": "Afternoon",
+        "sec.career": "Education & Career",
+        "lbl.edu": "Education",
+        "val.edu": "BCA (Bachelor of Computer Applications)",
+        "lbl.employer": "Employer",
+        "val.employer": "ADP Pvt Ltd",
+        "lbl.workloc": "Work Location",
+        "val.workloc": "Guindy, Chennai",
+        "lbl.income": "Annual Income",
+        "val.income": "₹16 Lakhs per annum",
+        "sec.family": "Family Details",
+        "lbl.father": "Father",
+        "val.father": 'Sabapathi R <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• Worked in BSNL</span>',
+        "lbl.mother": "Mother",
+        "val.mother": "Geetha S",
+        "lbl.brother": "Brother",
+        "val.brother": 'Sundar S <span style="color:#888;font-weight:400">(Late)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• B.Com</span><div class="detail-separator"></div><span style="color:#666;font-weight:400;font-size:0.85rem;">• Chartered Accountancy: Final</span>',
+        "lbl.property": "Property Details",
+        "val.property": "• 1 Ground: 3 Individual Rental Houses<br>• 1 Ground: 5 Individual Rental Houses<br>• 1 Commercial Building (Main Road)",
+        "lbl.ftype": "Family Type",
+        "val.ftype": "Nuclear Family",
+        "lbl.fstatus": "Family Status",
+        "val.fstatus": "Middle Class",
+        "sec.photos": "Photos",
+        "sec.chart": "Horoscope Chart",
+        "chart.zoom": "Click to enlarge",
+        footer: "Profile prepared for matrimonial purposes only · Madhan Kumar S · Chennai"
+      },
+      ta: {
+        title: "மதன் குமார் S – திருமண சுயவிவரம்",
+        "hero.name": "மதன் குமார் S",
+        "hero.tagline": "திருமண சுயவிவரம் · இந்து · வன்னிய குல க்ஷத்திரியர்",
+        "badge.age": "🎂 வயது 30",
+        "badge.city": "📍 சென்னை",
+        "badge.edu": "🎓 BCA",
+        "badge.job": "💼 ADP Pvt Ltd",
+        "badge.income": "💰 ₹16 லட்சம் / ஆண்டு",
+        "cta.title": "விருப்பமா? தொடர்பு கொள்ளுங்கள்",
+        "cta.desc": "மேலும் பேசவும் ஜாதகப் பரிமாற்றத்திற்கும் வாட்ஸ்அப்பில் தொடர்பு கொள்ளவும்.",
+        "cta.wa": "💬 வாட்ஸ்அப்பில் பேச",
+        "cta.li": "💼 LinkedIn சுயவிவரம்",
+        "cta.ig": "📸 Instagram சுயவிவரம்",
+        "sec.personal": "சுய விவரம்",
+        "lbl.name": "முழுப் பெயர்",
+        "val.name": "மதன் குமார் S",
+        "lbl.dob": "பிறந்த தேதி",
+        "val.dob": "25 மே 1996",
+        "lbl.btime": "பிறந்த நேரம்",
+        "val.btime": "மதியம் 1:25",
+        "lbl.bplace": "பிறந்த இடம்",
+        "val.bplace": "சென்னை",
+        "lbl.height": "உயரம்",
+        "val.height": "5′ 8″",
+        "lbl.religion": "மதம் / சாதி",
+        "val.religion": "இந்து / வன்னிய குல க்ஷத்திரியர்",
+        "lbl.lang": "தாய்மொழி",
+        "val.lang": "தமிழ்",
+        "lbl.native": "பூர்வீகம்",
+        "val.native": "சென்னை",
+        "lbl.address": "முகவரி",
+        "val.address": "சென்னை – 600099",
+        "sec.horoscope": "ஜாதக விவரம்",
+        "lbl.rasi": "ராசி",
+        "val.rasi": "சிம்மம்",
+        "sub.rasi": "சிம்ம ராசி ♌",
+        "lbl.star": "நட்சத்திரம்",
+        "val.star": "மகம்",
+        "sub.star": "3-ம் பாதம்",
+        "lbl.lagnam": "லக்னம்",
+        "val.lagnam": "சிம்மம்",
+        "sub.lagnam": "சிம்ம லக்னம் ♌",
+        "lbl.hbtime": "பிறந்த நேரம்",
+        "val.hbtime": "1:25 PM",
+        "sub.hbtime": "மதியம்",
+        "sec.career": "கல்வி & பணி",
+        "lbl.edu": "கல்வித் தகுதி",
+        "val.edu": "BCA (கணினி பயன்பாட்டியல் இளங்கலை)",
+        "lbl.employer": "நிறுவனம்",
+        "val.employer": "ADP Pvt Ltd",
+        "lbl.workloc": "பணியிடம்",
+        "val.workloc": "கிண்டி, சென்னை",
+        "lbl.income": "ஆண்டு வருமானம்",
+        "val.income": "ஆண்டுக்கு ₹16 லட்சம்",
+        "sec.family": "குடும்ப விவரம்",
+        "lbl.father": "தந்தை",
+        "val.father": 'சபாபதி R <span style="color:#888;font-weight:400">(காலமானார்)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• BSNL-ல் பணிபுரிந்தார்</span>',
+        "lbl.mother": "தாய்",
+        "val.mother": "கீதா S",
+        "lbl.brother": "சகோதரர்",
+        "val.brother": 'சுந்தர் S <span style="color:#888;font-weight:400">(காலமானார்)</span><br><span style="color:#666;font-weight:400;font-size:0.85rem;">• B.Com</span><div class="detail-separator"></div><span style="color:#666;font-weight:400;font-size:0.85rem;">• பட்டயக் கணக்காளர் (CA: இறுதி நிலை)</span>',
+        "lbl.property": "சொத்து விவரம்",
+        "val.property": "• 1 கிரவுண்ட்: 3 தனி வாடகை வீடுகள்<br>• 1 கிரவுண்ட்: 5 தனி வாடகை வீடுகள்<br>• 1 வணிகக் கட்டிடம் (பிரதான சாலை)",
+        "lbl.ftype": "குடும்ப வகை",
+        "val.ftype": "தனிக்குடும்பம்",
+        "lbl.fstatus": "குடும்ப நிலை",
+        "val.fstatus": "நடுத்தரக் குடும்பம்",
+        "sec.photos": "புகைப்படங்கள்",
+        "sec.chart": "ஜாதகம்",
+        "chart.zoom": "பெரிதாக்கிப் பார்க்க கிளிக் செய்யவும்",
+        footer: "திருமண நோக்கத்திற்காக மட்டுமே தயாரிக்கப்பட்ட சுயவிவரம் · மதன் குமார் S · சென்னை"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+      document.body.classList.toggle("lang-ta", lang === "ta");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-ta").classList.toggle("active", lang === "ta");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      try {
+        localStorage.setItem("biodata_lang", lang);
+      } catch (e) {}
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      let savedLang = null;
+      try {
+        savedLang = localStorage.getItem("biodata_lang");
+      } catch (e) {}
+      const initial = urlLang === "ta" || urlLang === "en" ? urlLang : (savedLang === "ta" ? "ta" : "en");
+      if (initial !== "en") setLang(initial);
+    })();
+  </script>
 </body>
 
 </html>
