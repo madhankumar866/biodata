@@ -8,6 +8,7 @@ Entries below come from `git log`; add new ones by hand under **[Unreleased]** o
 
 ### Added
 - Bilingual English / Tamil (`English | தமிழ்`) language toggle in `index.html` with full Tamil translations, `localStorage` persistence, and `?lang=ta` URL parameter support.
+- `Download PDF` (`PDF பதிவிறக்கம்`) button with dedicated `@media print` A4 layout that exports in whichever language is currently active.
 
 ## 2026-11-18
 

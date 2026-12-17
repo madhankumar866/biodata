@@ -30,11 +30,17 @@
       padding: 56px 24px 40px;
     }
 
-    /* ── Language Toggle ── */
-    .lang-toggle {
+    /* ── Header Controls (Language + PDF) ── */
+    .hero-controls {
       position: absolute;
       top: 16px;
       right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -42,6 +48,33 @@
       padding: 3px;
       gap: 2px;
       backdrop-filter: blur(6px);
+    }
+
+    .pdf-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pdf-btn:hover {
+      background: #fff;
+      color: #1a3a5c;
+    }
+
+    .print-contact {
+      display: none;
     }
 
     .lang-btn {
@@ -314,6 +347,17 @@
     }
 
     @media (max-width: 500px) {
+      .hero {
+        padding-top: 20px;
+      }
+
+      .hero-controls {
+        position: static;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
       .hero h1 {
         font-size: 1.5rem;
       }
@@ -327,6 +371,71 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ── Print / PDF Export ── */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .hero-controls,
+      .contact-card,
+      #lightbox,
+      .chart-zoom-hint {
+        display: none !important;
+      }
+
+      .print-contact {
+        display: block;
+        text-align: center;
+        background: #f0f5fa;
+        border: 1px solid #d0dfee;
+        color: #1a3a5c;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .hero {
+        padding: 24px 16px;
+        border-radius: 10px;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 14px 0 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #e0e0e0;
+        margin-bottom: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .horoscope-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 8px;
+      }
+    }
   </style>
 </head>
 
@@ -334,9 +443,12 @@
 
   <!-- ══════════ HERO ══════════ -->
   <div class="hero">
-    <div class="lang-toggle" role="group" aria-label="Language selector">
-      <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
-      <button type="button" class="lang-btn" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+    <div class="hero-controls">
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-ta" onclick="setLang('ta')">தமிழ்</button>
+      </div>
+      <button type="button" class="pdf-btn" onclick="downloadPDF()" data-i18n="btn.pdf">⬇ Download PDF</button>
     </div>
     <img class="avatar" src="photos/1.jpeg" alt="Madhan Kumar S"
       onerror="this.style.display='none';document.getElementById('avatar-fb').style.display='flex'" />
@@ -354,6 +466,9 @@
 
   <!-- ══════════ MAIN ══════════ -->
   <div class="container">
+
+    <!-- Print-only contact bar -->
+    <div class="print-contact" data-i18n="print.contact">WhatsApp / Contact: +91 89395 10083</div>
 
     <!-- Contact CTA -->
     <div class="contact-card">
@@ -550,7 +665,7 @@
         <img src="Horoscope/horoscope.jpeg" alt="Horoscope Chart"
           style="max-width:100%;border-radius:8px;cursor:zoom-in;box-shadow:0 2px 12px rgba(0,0,0,0.1);"
           onclick="openLightbox(this.src)" />
-        <p style="margin-top:10px;font-size:0.82rem;color:#888;" data-i18n="chart.zoom">Click to enlarge</p>
+        <p style="margin-top:10px;font-size:0.82rem;color:#888;" class="chart-zoom-hint" data-i18n="chart.zoom">Click to enlarge</p>
       </div>
     </div>
 
@@ -566,6 +681,8 @@
     const TRANSLATIONS = {
       en: {
         title: "Madhan Kumar S – Matrimonial Profile",
+        "btn.pdf": "⬇ Download PDF",
+        "print.contact": "WhatsApp / Contact: +91 89395 10083",
         "hero.name": "Madhan Kumar S",
         "hero.tagline": "Matrimonial Profile · Hindu · Vanniya Kula Kshatriyar",
         "badge.age": "🎂 Age 30",
@@ -639,6 +756,8 @@
       },
       ta: {
         title: "மதன் குமார் S – திருமண சுயவிவரம்",
+        "btn.pdf": "⬇ PDF பதிவிறக்கம்",
+        "print.contact": "வாட்ஸ்அப் / தொடர்பு எண்: +91 89395 10083",
         "hero.name": "மதன் குமார் S",
         "hero.tagline": "திருமண சுயவிவரம் · இந்து · வன்னிய குல க்ஷத்திரியர்",
         "badge.age": "🎂 வயது 30",
@@ -711,6 +830,10 @@
         footer: "திருமண நோக்கத்திற்காக மட்டுமே தயாரிக்கப்பட்ட சுயவிவரம் · மதன் குமார் S · சென்னை"
       }
     };
+
+    function downloadPDF() {
+      window.print();
+    }
 
     function setLang(lang) {
       const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
